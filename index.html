@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gobble Getaway: The Great Thanksgiving Escape</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="game-shell">
+    <canvas
+      id="escape-canvas"
+      aria-label="Gobble Getaway: steer Pippin the turkey with WASD, arrow keys, mouse or touch to outrun Farmer Silas and escape to Maple Woods"
+    ></canvas>
+    <section id="touch-controls" aria-label="Touch controls" hidden>
+      <p id="touch-hint">Drag the pad to steer. Rotate for a larger view.</p>
+      <div id="touch-move" aria-hidden="true"><span></span></div>
+      <div id="touch-actions">
+        <button type="button" data-action="primary">Start</button>
+        <button type="button" data-action="jump" disabled>Jump</button>
+        <button type="button" data-action="dash" disabled>Dash</button>
+        <button type="button" data-action="interact" disabled>Interact</button>
+        <button type="button" data-action="mute" aria-pressed="false">Sound</button>
+        <button type="button" data-action="language" aria-label="切换到中文">中文</button>
+      </div>
+    </section>
+  </main>
+  <p id="sr-status" role="status" aria-live="polite"></p>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

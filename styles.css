@@ -1,0 +1,161 @@
+/* Offline layout for Gobble Getaway — scales 1280x800 autumn canvas cleanly in desktop browsers. */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #1a110b;
+  user-select: none;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+}
+
+#game-shell {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+#escape-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+#touch-controls:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 8px 12px;
+  padding: 10px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+  background: #24160e;
+  border-top: 1px solid #6b411e;
+  color: #fff0d7;
+  touch-action: none;
+}
+
+#touch-hint {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+#touch-move {
+  --thumb-x: 0px;
+  --thumb-y: 0px;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 72px;
+  height: 72px;
+  background: radial-gradient(circle, #573119, #30190e 72%);
+  border: 2px solid #d4934d;
+  border-radius: 50%;
+  touch-action: none;
+}
+
+#touch-move span {
+  width: 34px;
+  height: 34px;
+  background: #f6bd68;
+  border-radius: 50%;
+  box-shadow: 0 2px 4px #1e0f07;
+  transform: translate(var(--thumb-x), var(--thumb-y));
+  pointer-events: none;
+}
+
+#touch-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+#touch-actions button {
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid #c08b55;
+  border-radius: 9px;
+  background: #482b17;
+  color: inherit;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.1;
+  touch-action: none;
+}
+
+#touch-actions button[data-action="primary"] {
+  background: #35552e;
+  border-color: #a9c38e;
+}
+
+#touch-actions button:active:not(:disabled) {
+  background: #9a4e25;
+}
+
+#touch-actions button[aria-pressed="true"] {
+  background: #732f21;
+}
+
+#touch-actions button:focus-visible {
+  outline: 2px solid #ffd97d;
+  outline-offset: 2px;
+}
+
+#touch-actions button:disabled {
+  opacity: 0.45;
+}
+
+@media (orientation: portrait) {
+  #game-shell:has(#touch-controls:not([hidden])) {
+    grid-template-rows: auto auto;
+    align-content: center;
+  }
+
+  #game-shell:has(#touch-controls:not([hidden])) #escape-canvas {
+    height: auto;
+    aspect-ratio: 8 / 5;
+  }
+}
+
+@media (orientation: landscape) and (min-width: 520px) {
+  #touch-controls:not([hidden]) {
+    gap: 10px;
+    padding-top: 5px;
+    padding-bottom: max(5px, env(safe-area-inset-bottom));
+  }
+
+  #touch-hint {
+    display: none;
+  }
+
+  #touch-move {
+    width: 52px;
+    height: 52px;
+  }
+
+  #touch-move span {
+    width: 26px;
+    height: 26px;
+  }
+
+  #touch-actions {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+#sr-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
